@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { Suspense, useMemo, useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { CATEGORIES, TOOLS, CAT_LABEL, type CategoryId } from "@/lib/tools";
+
+function HomeInner() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const catParam = (searchParams.get("cat") ?? "all") as CategoryId;
+  const query = searchParams.get("q") ?? "";
+  const [activeCategory, setActiveCategory] = useState<CategoryId>(catParam);
+
+  // Sync state when URL param changes (e.g. sidebar click)
+  useEffect(() => {
+    setActiveCategory(catParam);
+  }, [catParam]);
+
+  const handleCatChange = (cat: CategoryId) => {
+    setActiveCategory(cat);
+    router.push(cat === "all" ? "/" : `/?cat=${cat}`, { scroll: false });
+  };
+
+  const counts = useMemo(() => {
+    const out: Partial<Record<CategoryId, number>> = { all: TOOLS.length };
+    for (const t of TOOLS) out[t.category] = (out[t.category] ?? 0) + 1;
+    return out;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return TOOLS.filter((t) => {
+      if (activeCategory !== "all" && t.category !== activeCategory) return false;
+      if (q && !t.name.toLowerCase().includes(q) && !t.description.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [activeCategory, query]);
+
+  return (
+    <main className="flex-1 flex flex-col">
+
+      {/* Content */}
+      <div className="flex-1 px-4 sm:px-6 py-6 md:py-8">
+
+        {/* Heading */}
+        <div className="mb-5">
+          <h1 className="text-xl font-bold">
+            {activeCategory === "all" ? "All Tools" : CAT_LABEL[activeCategory] + " Tools"}
+          </h1>
+          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+            {filtered.length} {filtered.length === 1 ? "tool" : "tools"}
+            {query ? ` matching "${query}"` : " — all free, runs in your browser"}
+          </p>
+        </div>
+
+        {/* Tool grid */}
+        {filtered.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {filtered.map((tool) => (
+              <article
+                key={tool.id}
+                className={`flex flex-col gap-3 p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/30 dark:backdrop-blur-xl transition-all duration-300 ${
+                  tool.soon
+                    ? "opacity-50"
+                    : "hover:border-indigo-500/50 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)] hover:-translate-y-1"
+                }`}
+              >
+                {/* Icon + badges */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-2xl leading-none">{tool.icon}</span>
+                  <div className="flex items-center gap-1.5">
+                    {tool.isNew && !tool.soon && (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300">
+                        New
+                      </span>
+                    )}
+                    {tool.popular && !tool.soon && (
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Name + desc */}
+                <div className="flex-1">
+                  <h2 className="font-semibold text-slate-900 dark:text-white leading-snug">
+                    {tool.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {tool.description}
+                  </p>
+                </div>
+
+                {/* CTA */}
+                <div>
+                  {tool.soon ? (
+                    <span className="inline-block text-xs font-medium text-slate-400 dark:text-slate-500 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                      Coming soon
+                    </span>
+                  ) : (
+                    <Link
+                      href={`/${tool.id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors group"
+                    >
+                      Open tool
+                      <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                      </svg>
+                    </Link>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-24 text-center">
+            <span className="text-4xl mb-3">🔍</span>
+            <p className="font-semibold">No tools found</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Try a keyword like &ldquo;merge&rdquo; or &ldquo;compress&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => router.replace("/", { scroll: false })}
+              className="mt-4 text-sm text-red-600 dark:text-red-400 hover:underline"
+            >
+              Clear search
+            </button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<main className="flex-1 p-8 text-slate-400">Loading…</main>}>
+      <HomeInner />
+    </Suspense>
+  );
+}
