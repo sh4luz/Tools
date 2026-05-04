@@ -1,54 +1,65 @@
-# KDJ FreeTools LK
+# ⚡ sh4lu-z Tools
 
-මෙය Next.js (React) භාවිතයෙන් නිර්මාණය කර ඇති, නොමිලේ භාවිතා කළ හැකි අන්තර්ජාල මෙවලම් (Online Tools) රාශියක් අඩංගු වෙබ් යෙදුමකි (Web Application). මෙහි PDF, පින්තූර (Image), වීඩියෝ (Video), ශ්‍රව්‍ය (Audio) සහ AI මත පදනම් වූ මෙවලම් 90කට අධික ප්‍රමාණයක් අන්තර්ගත වේ.
+**sh4lu-z Tools** is a comprehensive, fast, and 100% private online tools platform that runs entirely within your web browser. No installations, no sign-ups, and no uploads to external servers.
 
-පහතින් දැක්වෙන්නේ මෙම Project එකෙහි ඇති ප්‍රධාන ගොනු (Files) සහ ෆෝල්ඩර (Folders) පිළිබඳ සම්පූර්ණ විස්තරයක් සහ ඒවා එකිනෙකට සම්බන්ධ වන ආකාරයයි.
+## 🤖 The Origin Story: Built with Google Antigravity
 
-## ප්‍රධාන ෆෝල්ඩර සහ ගොනු (Directory Structure)
+This project is the result of a unique collaboration between **sh4lu-z** and **Google Antigravity** (Advanced Agentic AI). 
 
-### 1. `src/` (Source Code)
-මුළු වෙබ් යෙදුමේම ප්‍රධාන කේත (Source code) අඩංගු වන්නේ මෙම ෆෝල්ඩරය තුළය. මෙහි ප්‍රධාන අනු-ෆෝල්ඩර කිහිපයක් ඇත:
+The journey began when sh4lu-z provided a reference URL and instructed Google Antigravity to use its browser tool to explore and analyze the site. Based on that visual and functional analysis, Google Antigravity and sh4lu-z worked hand-in-hand to completely rebuild the platform from scratch. Together, we modernized the UI with a premium glassmorphism aesthetic, established the new "sh4lu-z Tools" brand identity, and optimized the client-side WebAssembly architecture.
 
-- **`src/app/`**: මෙය Next.js හි App Router ක්‍රමවේදයයි. මෙහි ඇති සෑම ෆෝල්ඩරයක්ම වෙබ් අඩවියේ එක් එක් පිටුවක් (Route) නියෝජනය කරයි. 
-  - *උදාහරණ:* `compress-pdf`, `audio-convert`, `image-ocr`, `pdf-to-word` වැනි ෆෝල්ඩර 90කට අධික ප්‍රමාණයක් මෙහි ඇත. එක් එක් මෙවලමට අදාළ කේත (UI සහ Logic) අදාළ ෆෝල්ඩරයේ ඇති `page.tsx` ගොනුවේ අඩංගු වේ.
-  - `layout.tsx` සහ `page.tsx` මගින් වෙබ් අඩවියේ ප්‍රධාන සැකිල්ල (Main Template) සහ මුල් පිටුව සකස් කර ඇත.
-  - `globals.css` හරහා වෙබ් අඩවියට අදාළ ප්‍රධාන වර්ණ සහ මෝස්තර (Styles) ලබා දී ඇත.
+## 🌟 Key Features
 
-- **`src/components/`**: වෙබ් අඩවිය පුරාම නැවත නැවත භාවිතා වන (Reusable) UI කොටස් මෙහි අඩංගු වේ. 
-  - *උදාහරණ:* `ToolLayout.tsx` (සෑම මෙවලමකම පොදු රාමුව සැකසීමට), `ProcessingOverlay.tsx` (Processing වන විට පෙන්වන තිරය), `SplashScreen.tsx` වැනි React Components මෙහි ඇත.
+- **100% Client-Side Processing**: Your files (PDFs, Images, Videos) never leave your device. All processing happens locally in your browser, ensuring absolute privacy.
+- **Blazing Fast**: Powered by WebAssembly (Wasm) and WebGL, delivering near-native performance for heavy processing tasks.
+- **Completely Free**: No subscriptions, no hidden fees, and no accounts required.
+- **Modern Premium UI**: Features a beautiful, responsive, and interactive interface with glassmorphism effects, dynamic gradients, smooth micro-animations, and a sleek dark mode.
 
-- **`src/lib/` & `src/types/`**: වෙබ් අඩවියට අවශ්‍ය පොදු කේත (Utility functions) සහ TypeScript Types මෙහි ඇත.
+## 🛠️ Available Tools
 
-### 2. `public/`
-වෙබ් අඩවියට අවශ්‍ය වන ස්ථාවර ගොනු (Static files) එනම් පින්තූර, Icons සහ ලාංඡන (Logos) මෙහි තබා ඇත. `freetoolslogo.png`, `icon.png`, `favicon.ico` වැනි ගොනු මෙහි දැකගත හැක. මේවා කෙලින්ම URL එකක් හරහා හෝ Component තුළින් ලබාගත හැක.
+The platform features over 90+ tools across various categories:
 
-### 3. `scripts/`
-ප්‍රොජෙක්ට් එක Build කිරීමේදී හෝ Install කිරීමේදී ක්‍රියාත්මක විය යුතු විශේෂිත Node.js ස්ක්‍රිප්ට් (Scripts) මෙහි ඇත.
-- *උදාහරණ:* `copy-mupdf.mjs` මගින් PDF සැකසීමට අවශ්‍ය MuPDF ලයිබ්‍රරිය අදාළ ස්ථානයට කොපි කිරීම සිදු කරයි.
+1. 📄 **PDF Tools**: Merge, split, compress, protect, unlock, and convert PDFs.
+2. 🖼️ **Image Tools**: Remove backgrounds, crop, apply filters, resize, and convert formats.
+3. 🎬 **Video Tools**: Trim, crop, add watermarks, and convert to GIFs.
+4. 🎵 **Audio Tools**: Trim, cut, and convert audio formats.
+5. 📝 **Doc Tools**: Convert Word documents to PDF, HTML, or Markdown.
+6. 🤖 **AI Tools**: Client-side AI for instant background removal and Optical Character Recognition (OCR).
+7. 🐍 **Code Tools**: Format and transform JSON, XML, and more.
 
-### 4. ප්‍රධාන වින්‍යාස ගොනු (Configuration Files)
-- **`package.json`**: මුළු ප්‍රොජෙක්ට් එකටම අවශ්‍ය වන බාහිර ලයිබ්‍රරි (Dependencies) සහ කමාන්ඩ්ස් මෙහි ලියා ඇත. `ffmpeg`, `pdf-lib`, `face-api.js`, `tesseract.js` වැනි මෙවලම් රාශියක් මෙහි ඇතුළත් වේ.
-- **`next.config.ts`**: Next.js සඳහා අවශ්‍ය විශේෂිත සැකසුම් මෙහි ඇත.
-- **`tsconfig.json`**: TypeScript භාවිතය සඳහා අවශ්‍ය නීති සහ සැකසුම් අඩංගු වේ.
-- **`vercel.json`**: Vercel හරහා වෙබ් අඩවිය අන්තර්ජාලයට (Deploy) මුදාහැරීමේදී අවශ්‍ය වන නීති මෙහි ඇත.
-- **`postcss.config.mjs` / `eslint.config.mjs`**: Tailwind CSS සහ කේතවල නිවැරදිතාවය (Linting) පරීක්ෂා කිරීම සඳහා වන සැකසුම් වේ.
+## 🚀 How to Run Locally
 
-## ගොනු සහ ෆෝල්ඩර එකිනෙකට සම්බන්ධ වන ආකාරය (Architecture & Connection)
+To run this project on your local machine:
 
-1. **පරිශීලකයා වෙබ් අඩවියට පිවිසීම**: පරිශීලකයා වෙබ් අඩවියට පිවිසි විට, Next.js විසින් `src/app/layout.tsx` සහ `src/app/page.tsx` හරහා ප්‍රධාන පිටුව පෙන්වනු ලබයි.
-2. **මෙවලමක් තෝරාගැනීම**: පරිශීලකයා යම් මෙවලමක් (උදාහරණයක් ලෙස "PDF to Word") තෝරාගත් විට, එය `src/app/pdf-to-word/` ෆෝල්ඩරයට යොමු කෙරේ.
-3. **Components භාවිතා කිරීම**: එම පිටුව සැකසීමේදී `src/components/ToolLayout.tsx` භාවිතා කර එම පිටුවේ පෙනුම සකස් කරයි. යම් ක්‍රියාවලියක් සිදුවන විට `ProcessingOverlay.tsx` තිරය මත පෙන්වයි.
-4. **ක්‍රියාවලිය (Logic)**: මෙවලමට අවශ්‍ය ක්‍රියාවලිය කිරීම සඳහා (උදා: PDF Convert කිරීම) අදාළ පිටුව විසින් `package.json` හි ඇති බාහිර ලයිබ්‍රරි (උදා: `pdf-lib` හෝ `mupdf`) භාවිතයට ගනී. අවශ්‍ය අමතර සැකසුම් `scripts/` හරහා සකස් කරගෙන ඇත.
-5. **Assets**: අඩවියේ ඇති ලාංඡන සහ පින්තූර සියල්ල ලබා ගන්නේ කෙලින්ම `public/` ෆෝල්ඩරයෙනි.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (Version 18 or higher)
 
-මෙලෙස මෙම සියලුම ෆෝල්ඩර සහ ගොනු එකිනෙකට සම්බන්ධ වී, ඉතා වේගවත් සහ ක්‍රමානුකූල වෙබ් යෙදුමක් ලෙස KDJ FreeTools LK නිර්මාණය වී ඇත.
+### Installation Steps
 
-## Run කිරීම සඳහා (How to Run)
+1. **Navigate to the project folder:**
+   ```bash
+   cd sh4lu-z-tools
+   ```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+4. Open your browser and navigate to `http://localhost:3000`.
 
-```bash
-# පලමුව අවශ්‍ය ලයිබ්‍රරි ස්ථාපනය කරගන්න
-npm install
+## 🌐 Deployment (Vercel)
 
-# ඉන්පසු වෙබ් අඩවිය ධාවනය කරන්න (Local server)
-npm run dev
-```
+This project is optimized for deployment on **Vercel**.
+- **Important Configuration:** When deploying to Vercel, ensure the **Framework Preset** is set to `Next.js` and the **Output Directory** is overridden and set to `out`.
+
+## 📞 Links & Contact
+
+- **Main Website:** [https://sh4lu-z-tools.vercel.app](https://sh4lu-z-tools.vercel.app)
+- **API Documentation:** [https://sh4lu-z-api.vercel.app](https://sh4lu-z-api.vercel.app)
+- **Contact Creator:** [https://sh4lu-z.vercel.app/contact/](https://sh4lu-z.vercel.app/contact/)
+
+---
+*Designed & Developed with ❤️ by sh4lu-z & Google Antigravity.*
