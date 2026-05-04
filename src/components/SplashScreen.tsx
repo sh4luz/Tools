@@ -55,14 +55,14 @@ export default function SplashScreen() {
           color: isDark ? "#f1f5f9" : "#0f172a", lineHeight: 1,
           fontFamily: "var(--font-geist-sans, system-ui, sans-serif)",
         }}>
-          FreeTools<span style={{ color: "#ef4444" }}>.lk</span>
+          sh4lu-z <span style={{ color: "#6366f1" }}>Tools</span>
         </p>
         <p style={{
           marginTop: 6, fontSize: 13, color: "#94a3b8",
           fontFamily: "var(--font-geist-sans, system-ui, sans-serif)",
           letterSpacing: "0.02em",
         }}>
-          Simple tools for everyone
+          Modern tools for creators
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export default function SplashScreen() {
         {[0, 1, 2].map((i) => (
           <div key={i} style={{
             width: 7, height: 7, borderRadius: "50%",
-            background: "#ef4444",
+            background: "#6366f1",
             animation: `splash-dot 0.9s ${i * 0.18}s ease-in-out infinite`,
           }}/>
         ))}
