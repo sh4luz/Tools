@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       layers: true,
       topLevelAwait: true,
     };
-    // Serve pandoc.wasm as a URL asset so the browser entry can fetch() it
+    // Serve pandoc.wasm as a URL asset so the browser entry can fetch() it.
     if (!isServer) {
       config.module.rules.push({
         test: /node_modules[\\/]pandoc-wasm[\\/]src[\\/]pandoc\.wasm$/,
